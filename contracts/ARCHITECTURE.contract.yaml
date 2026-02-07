@@ -1,0 +1,24 @@
+layers:
+  domain:
+    purpose: "Business meaning and invariants"
+    forbidden:
+      - database_access
+      - filesystem_io
+      - http_calls
+
+  app:
+    purpose: "Use-case orchestration"
+    allowed:
+      - database_access
+      - call_domain
+
+  config:
+    purpose: "Business intent"
+    forbidden:
+      - executable_logic
+
+  scripts:
+    purpose: "Execution orchestration"
+    forbidden:
+      - business_logic
+      - embedded_sql

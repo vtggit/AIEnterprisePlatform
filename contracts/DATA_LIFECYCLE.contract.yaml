@@ -1,0 +1,13 @@
+database:
+  dev_authority: sqlite
+  prod_authority: postgresql
+  migration_policy: portable_sql_only
+
+data_classes:
+  baseline_data:
+    allowed_locations:
+      - config/baseline
+      - db/baseline
+  migration_data:
+    allowed_locations:
+      - db/migrations
